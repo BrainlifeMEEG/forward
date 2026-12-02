@@ -9,10 +9,12 @@
 set -e
 set -x
 
+# Tracing is off while the license is handled, so its text never reaches the job log.
+set +x
 if [ -n "$FS_LICENSE" ] && [ -f "$FS_LICENSE" ]; then
     cp "$FS_LICENSE" license.txt
 elif [ -n "$FREESURFER_LICENSE" ]; then
-    echo $FREESURFER_LICENSE > license.txt
+    printf '%s\n' "$FREESURFER_LICENSE" > license.txt
 else
     # This app runs no FreeSurfer binary - it only uses MNE - so a missing
     # license must not fail the job. Write a placeholder so the bind below
@@ -20,6 +22,7 @@ else
     echo "No FREESURFER_LICENSE or FS_LICENSE set; continuing (not needed by this app)"
     : > license.txt
 fi
+set -x
 
 singularity --silent exec \
   -B `pwd`/license.txt:/opt/freesurfer/license.txt \
