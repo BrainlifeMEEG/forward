@@ -9,22 +9,26 @@
 set -e
 set -x
 
-# Tracing is off while the license is handled, so its text never reaches the job log.
+# The license is staged as freesurfer_license.txt (never the repo's tracked license.txt), kept private and
+# removed when the job ends. Tracing is off while it is handled, so its text never reaches the job log.
+trap 'rm -f freesurfer_license.txt' EXIT
 set +x
+rm -f freesurfer_license.txt
 if [ -n "$FS_LICENSE" ] && [ -f "$FS_LICENSE" ]; then
-    cp "$FS_LICENSE" license.txt
+    cp "$FS_LICENSE" freesurfer_license.txt
 elif [ -n "$FREESURFER_LICENSE" ]; then
-    printf '%s\n' "$FREESURFER_LICENSE" > license.txt
+    printf '%s\n' "$FREESURFER_LICENSE" > freesurfer_license.txt
 else
     # This app runs no FreeSurfer binary - it only uses MNE - so a missing
     # license must not fail the job. Write a placeholder so the bind below
     # still has a file to mount.
     echo "No FREESURFER_LICENSE or FS_LICENSE set; continuing (not needed by this app)"
-    : > license.txt
+    : > freesurfer_license.txt
 fi
+chmod 600 freesurfer_license.txt 2>/dev/null || true
 set -x
 
 singularity --silent exec \
-  -B `pwd`/license.txt:/opt/freesurfer/license.txt \
+  -B `pwd`/freesurfer_license.txt:/opt/freesurfer/license.txt \
   docker://brainlifemeeg/mne-freesurfer:1.12.1-7.4.1 \
   python3 main.py

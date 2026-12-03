@@ -90,7 +90,7 @@ You need [Singularity/Apptainer](https://apptainer.org/) (the App runs in `brain
 
 3. Run `./main`.
 
-`./main` copies the FreeSurfer license (the file named by `FS_LICENSE`, or the text in `FREESURFER_LICENSE`) to `license.txt` in the working directory and binds it into the container. This App does not run a FreeSurfer binary: if neither variable is set, `./main` only prints a note and writes an empty placeholder instead. Because that file is the repository's own `license.txt`, running `./main` in the clone replaces it; restore it with `git checkout license.txt`.
+`./main` copies the FreeSurfer license (the file named by `FS_LICENSE`, or the text in `FREESURFER_LICENSE`) to `freesurfer_license.txt` in the working directory (private, git-ignored, removed when the job ends) and binds it into the container. This App does not run a FreeSurfer binary: if neither variable is set, `./main` only prints a note and writes an empty placeholder instead. The repository's own `license.txt` is not touched.
 
 ## Configuration Parameters
 
