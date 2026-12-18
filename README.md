@@ -43,8 +43,8 @@ Takes the channel information and projectors from raw, epoched or evoked data an
 | Output | Datatype | Description |
 |---|---|---|
 | `out_dir` | `neuro/meeg/mne/forward-inverse` (tag `fwd`) | Forward solution (`fwd.fif`). |
-| `out_figs` | `generic/image/png` | Sensor-head alignment figure (`alignment.png`), showing the transform actually used (native and template paths). |
-| `out_report` | `report/html` | HTML report (`report.html`) holding the alignment figure. |
+| `out_figs` | `generic/image/png` | Sensor-head alignment figure (`alignment.png`: front, left, right and top views), showing the transform actually used (native and template paths). |
+| `out_report` | `report/html` | HTML report (`report.html`) holding the four-view alignment figure. |
 
 <details>
 <summary><b>Parameters</b> (1)</summary>

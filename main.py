@@ -500,13 +500,28 @@ try:
         verbose=False,
         **_align_kwargs,
     )
-    align_path = os.path.join('out_figs', 'alignment.png')
     fig_align.plotter.show(auto_close=False)
-    fig_align.plotter.screenshot(align_path)
+    # One camera per anatomical view, MRI coordinates: azimuth from +x (right),
+    # elevation from +z. Two sagittal views (left, right), frontal and top.
+    _views = {'front': (90, 90), 'left (sagittal)': (180, 90),
+              'right (sagittal)': (0, 90), 'top': (90, 0)}
+    _shots = {}
+    for _name, (_az, _el) in _views.items():
+        mne.viz.set_3d_view(fig_align, azimuth=_az, elevation=_el, focalpoint='auto')
+        _shots[_name] = fig_align.plotter.screenshot(return_img=True)
     try:
         fig_align.plotter.close()
     except Exception:
         pass
+    _grid, _axes = plt.subplots(2, 2, figsize=(10, 10))
+    for _ax, (_name, _img) in zip(_axes.ravel(), _shots.items()):
+        _ax.imshow(_img)
+        _ax.set_title(_name, fontsize=11)
+        _ax.axis('off')
+    _grid.suptitle(_align_title)
+    align_path = os.path.join('out_figs', 'alignment.png')
+    _grid.savefig(align_path, dpi=150, bbox_inches='tight')
+    plt.close(_grid)
     add_image_to_product(product_items, _align_title, filepath=align_path)
     report.add_image(align_path, title=_align_title)
 
