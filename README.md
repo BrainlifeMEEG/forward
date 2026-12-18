@@ -43,7 +43,7 @@ Takes the channel information and projectors from raw, epoched or evoked data an
 | Output | Datatype | Description |
 |---|---|---|
 | `out_dir` | `neuro/meeg/mne/forward-inverse` (tag `fwd`) | Forward solution (`fwd.fif`). |
-| `out_figs` | `generic/image/png` | Sensor-head alignment figure (`alignment.png`: front, left, right and top views), showing the transform actually used (native and template paths). |
+| `out_figs` | `generic/image/png` | Sensor-head alignment figure (`alignment.png`: front, left, right and top views), showing the transform actually used and the skin, outer skull and inner skull of the BEM the forward model was computed with (native and template paths). |
 | `out_report` | `report/html` | HTML report (`report.html`) holding the four-view alignment figure. |
 
 <details>
@@ -61,7 +61,7 @@ Takes the channel information and projectors from raw, epoched or evoked data an
 
 ### On brainlife.io
 
-Open the App at [doi.org/10.25663/brainlife.app.904](https://doi.org/10.25663/brainlife.app.904) and choose your sensor data as `mne` (raw), `epo` (epochs) or `evoked`. For a native-anatomy forward model also choose the source space (`output`), the coregistration transform (`trans`) and the BEM solution (`fif`) built from the same subject; to use the fsaverage template throughout, leave those three empty (all three or none). Set `mindist` if the default is not appropriate and press **Execute**. The forward solution is saved to your project as `neuro/meeg/mne/forward-inverse` (tag `fwd`). The alignment figure and the HTML report are written to `out_figs` and `out_report` but are not registered as outputs of the App on brainlife.io. Check in the report that the sensors sit on the head surface and that the source points lie inside it.
+Open the App at [doi.org/10.25663/brainlife.app.904](https://doi.org/10.25663/brainlife.app.904) and choose your sensor data as `mne` (raw), `epo` (epochs) or `evoked`. For a native-anatomy forward model also choose the source space (`output`), the coregistration transform (`trans`) and the BEM solution (`fif`) built from the same subject; to use the fsaverage template throughout, leave those three empty (all three or none). Set `mindist` if the default is not appropriate and press **Execute**. The forward solution is saved to your project as `neuro/meeg/mne/forward-inverse` (tag `fwd`). The alignment figure and the HTML report are written to `out_figs` and `out_report` but are not registered as outputs of the App on brainlife.io. Check in the report that the sensors sit on the head surface, that the three BEM surfaces are nested and that the source points lie inside the inner skull.
 
 ### Locally
 

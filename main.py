@@ -460,13 +460,17 @@ except Exception as e:
 # == ALIGNMENT PLOT ==
 # Draw the alignment that was actually used, on both valid paths.
 report = mne.Report(title='Forward Solution Report')
+# BEM surfaces drawn in the alignment views (opacity): skin translucent, skull layers inside.
+_BEM_SURFACES = {'head': 0.25, 'outer_skull': 0.35, 'inner_skull': 0.5}
 
 try:
     setup_offscreen_3d_backend()
 
     if _using_fsaverage_src:
+        # The same template BEM the forward model used: skin, outer and inner skull.
         _align_kwargs = dict(trans='fsaverage', subject='fsaverage',
-                             subjects_dir=subjects_dir, surfaces='head')
+                             subjects_dir=subjects_dir, bem=mne.read_bem_surfaces(_bem_path),
+                             surfaces=_BEM_SURFACES)
         _align_title = 'Sensor-head alignment (fsaverage template)'
         _eeg_opts = ['original', 'projected'] if use_eeg else []
     else:
@@ -480,14 +484,15 @@ try:
             for s in (bem_sol.get('surfs') or [])
         )
         if _has_head_surf:
-            _align_kwargs = dict(trans=trans_obj, bem=bem_sol, surfaces=['head'])
+            # All three surfaces of the BEM this forward model was computed with.
+            _align_kwargs = dict(trans=trans_obj, bem=bem_sol, surfaces=_BEM_SURFACES)
             _align_title = 'Sensor-head alignment (native BEM + trans)'
             # 'projected' requires a head surface to project onto; we have one.
             _eeg_opts = ['original', 'projected'] if use_eeg else []
         else:
-            # 1-layer BEM: sensors + source points only. 'projected' must be
+            # 1-layer BEM: sensors, source points and the inner skull. 'projected' must be
             # dropped or plot_alignment raises ValueError (mne/viz/_3d.py).
-            _align_kwargs = dict(trans=trans_obj, bem=bem_sol, surfaces=[])
+            _align_kwargs = dict(trans=trans_obj, bem=bem_sol, surfaces={'inner_skull': 0.3})
             _align_title = 'Sensor alignment (native trans, 1-layer BEM — no head surface)'
             _eeg_opts = ['original'] if use_eeg else []
 
